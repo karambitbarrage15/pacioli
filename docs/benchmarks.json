@@ -1,0 +1,21 @@
+{
+  "trade_pairs": 100000,
+  "total_rows_ingested": 199392,
+  "rejected_malformed_rows": 10,
+  "labeled_ground_truth_breaks": 3928,
+  "match_rate_pct": 96.072,
+  "generate_seconds": 12.138,
+  "ingest_seconds": 13.617,
+  "ingest_rows_per_sec": 14643.4,
+  "recon_seconds": 4.685,
+  "recon_trades_per_sec": 21346.3,
+  "classification_scores": {
+    "true_positives": 3928,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "db_engine": "sqlite"
+}
