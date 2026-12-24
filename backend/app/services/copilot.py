@@ -14,7 +14,11 @@ from app.models.recon import ComplianceAlert, ReconBreak, ReconRun
 from app.services.compliance_engine import evaluate_compliance_rules
 from app.services.risk_engine import compute_fund_risk_snapshot
 
-POLICY_PATH = Path(__file__).resolve().parents[3] / "docs" / "fund_policy.md"
+_CANDIDATE_POLICIES = [
+    Path(__file__).resolve().parents[2] / "docs" / "fund_policy.md",
+    Path(__file__).resolve().parents[3] / "docs" / "fund_policy.md",
+]
+POLICY_PATH = next((p for p in _CANDIDATE_POLICIES if p.exists()), _CANDIDATE_POLICIES[0])
 
 
 def _load_policy_sections() -> list[dict[str, str]]:

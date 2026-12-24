@@ -32,7 +32,7 @@ def _build_engine(database_url: str) -> Engine:
 
 
 _settings = get_settings()
-engine: Engine = _build_engine(_settings.database_url)
+engine: Engine = _build_engine(_settings.sqlalchemy_database_url)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)
 
 
