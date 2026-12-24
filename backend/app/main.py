@@ -1,19 +1,46 @@
+import threading
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import text
+from sqlalchemy import func, select, text
 
 from app.api import auth, copilot, funds, ingest, recon, reports, risk
 from app.core.config import get_settings
-from app.core.db import engine, init_db
+from app.core.db import SessionLocal, engine, init_db
 
 settings = get_settings()
+_bootstrap_lock = threading.Lock()
+_bootstrapped = False
+
+
+def _ensure_bootstrapped() -> None:
+    """Ensure schema, immutability triggers, and demo seed exist (serverless-safe)."""
+    global _bootstrapped
+    if _bootstrapped:
+        return
+    with _bootstrap_lock:
+        if _bootstrapped:
+            return
+        init_db()
+        if settings.demo_mode:
+            from app.models.ledger import User
+            from app.services.seed import seed_database
+
+            db = SessionLocal()
+            try:
+                user_count = db.scalar(select(func.count(User.id))) or 0
+            finally:
+                db.close()
+            if user_count == 0:
+                seed_database(load_demo_trades=True, trades_per_fund=600)
+        _bootstrapped = True
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    init_db()
+    if not _app.dependency_overrides:
+        _ensure_bootstrapped()
     yield
 
 
@@ -31,6 +58,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def bootstrap_middleware(request: Request, call_next):
+    # Guarantees DB init & one-time demo seed even on serverless runtimes without lifespan hooks
+    if not _bootstrapped and not app.dependency_overrides and request.url.path != "/api/v1/health":
+        _ensure_bootstrapped()
+    return await call_next(request)
 
 
 @app.get("/api/v1/health", tags=["health"])
