@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: pacioli-api
+    runtime: docker
+    plan: free
+    region: oregon
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: BROKER_BACKEND
+        value: inprocess
+      - key: CORS_ORIGINS
+        value: http://localhost:3000
