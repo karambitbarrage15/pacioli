@@ -22,7 +22,7 @@ def ensure_prices_fixture():
 
 @pytest.fixture()
 def test_db_url(tmp_path: Path) -> str:
-    return f"sqlite:///{(tmp_path / 'test_clearline.db').as_posix()}"
+    return f"sqlite:///{(tmp_path / 'test_pacioli.db').as_posix()}"
 
 
 @pytest.fixture()
@@ -32,9 +32,9 @@ def db_session(test_db_url: str):
     session: Session = db_module.SessionLocal()
     try:
         # Seed minimal deterministic users, securities, fund, and rules
-        analyst = User(email="analyst@clearline.local", full_name="Test Analyst", password_hash=hash_password("Pass123!"), role=Role.ANALYST.value)
-        manager = User(email="manager@clearline.local", full_name="Test Manager", password_hash=hash_password("Pass123!"), role=Role.MANAGER.value)
-        auditor = User(email="auditor@clearline.local", full_name="Test Auditor", password_hash=hash_password("Pass123!"), role=Role.AUDITOR.value)
+        analyst = User(email="analyst@pacioli.local", full_name="Test Analyst", password_hash=hash_password("Pass123!"), role=Role.ANALYST.value)
+        manager = User(email="manager@pacioli.local", full_name="Test Manager", password_hash=hash_password("Pass123!"), role=Role.MANAGER.value)
+        auditor = User(email="auditor@pacioli.local", full_name="Test Auditor", password_hash=hash_password("Pass123!"), role=Role.AUDITOR.value)
         session.add_all([analyst, manager, auditor])
 
         for s in SECURITY_UNIVERSE:

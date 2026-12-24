@@ -8,7 +8,7 @@ from app.services.ingest_service import process_trade_batch
 from app.workers.celery_app import celery_app
 
 
-@celery_app.task(name="clearline.ingest_trade_batch", bind=True, max_retries=3, default_retry_delay=5)
+@celery_app.task(name="pacioli.ingest_trade_batch", bind=True, max_retries=3, default_retry_delay=5)
 def ingest_trade_batch_task(
     self,
     batch_id: str,

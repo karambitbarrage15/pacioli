@@ -1,4 +1,4 @@
-# Clearline — Portfolio Risk, Trade Reconciliation & Compliance Engine
+# Pacioli — Portfolio Risk, Trade Reconciliation & Compliance Engine
 
 > Institutional asset-management operations platform featuring **idempotent trade ingestion**, a **3-pass `Decimal` reconciliation engine**, **database-enforced immutable double-entry ledger & audit trail**, **maker-checker RBAC controls**, **analytical VaR/Sharpe/Beta risk engine**, **IPS-2026 compliance monitoring**, **styled Excel & PDF report exports**, and a **grounded Policy Copilot**.
 
@@ -64,9 +64,9 @@ npm run dev
 ### Demo Accounts (`DEMO_MODE=true`)
 | Role | Email | Password | Permissions |
 | :--- | :--- | :--- | :--- |
-| **ANALYST** | `analyst@clearline.local` | `Clearline123!` | Ingest, run recon, propose break fixes |
-| **MANAGER** | `manager@clearline.local` | `Clearline123!` | Propose & approve/reject others' proposals |
-| **AUDITOR** | `auditor@clearline.local` | `Clearline123!` | Read-only queue, risk, exports & audit trail |
+| **ANALYST** | `analyst@pacioli.local` | `Pacioli123!` | Ingest, run recon, propose break fixes |
+| **MANAGER** | `manager@pacioli.local` | `Pacioli123!` | Propose & approve/reject others' proposals |
+| **AUDITOR** | `auditor@pacioli.local` | `Pacioli123!` | Read-only queue, risk, exports & audit trail |
 
 ---
 

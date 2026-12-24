@@ -170,7 +170,7 @@ export interface OverviewData {
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("clearline_token");
+  return localStorage.getItem("pacioli_token");
 }
 
 export async function apiFetch<T>(
@@ -220,8 +220,8 @@ export async function downloadReport(
   a.href = url;
   a.download =
     kind === "excel"
-      ? `clearline_${fundCode.toLowerCase()}_compliance.xlsx`
-      : `clearline_${fundCode.toLowerCase()}_executive.pdf`;
+      ? `pacioli_${fundCode.toLowerCase()}_compliance.xlsx`
+      : `pacioli_${fundCode.toLowerCase()}_executive.pdf`;
   document.body.appendChild(a);
   a.click();
   a.remove();

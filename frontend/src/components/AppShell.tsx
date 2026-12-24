@@ -63,7 +63,7 @@ export function AppShell({
       <div className="flex min-h-screen items-center justify-center bg-[#F4F7FB]">
         <div className="flex items-center gap-3 text-sm font-medium text-slate-600">
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-navy-900 border-t-transparent" />
-          Loading Clearline workspace...
+          Loading Pacioli workspace...
         </div>
       </div>
     );
@@ -86,7 +86,7 @@ export function AppShell({
           </div>
           <div>
             <div className="text-base font-semibold tracking-tight text-white">
-              Clearline
+              Pacioli
             </div>
             <div className="text-[10px] font-medium uppercase tracking-widest text-slate-400">
               Asset Ops & Risk

@@ -1,4 +1,4 @@
-# Clearline Investment Policy Statement (IPS-2026)
+# Pacioli Investment Policy Statement (IPS-2026)
 
 ## IPS-2026-SEC-1: Single-Issuer Concentration Limit
 No single corporate equity or ETF issuer may exceed **10.0%** of a fund's Net Asset Value (NAV) on a post-trade mark-to-market basis. Passive drift breaches must be flagged within T+0 and reviewed by Portfolio Compliance for rebalancing within 5 business days.

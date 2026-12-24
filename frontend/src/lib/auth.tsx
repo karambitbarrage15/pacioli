@@ -20,7 +20,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [fundCode, setFundCode] = useState("FT-USCORE");
 
   useEffect(() => {
-    const token = localStorage.getItem("clearline_token");
+    const token = localStorage.getItem("pacioli_token");
     if (!token) {
       setLoading(false);
       return;
@@ -28,7 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     apiFetch<User>("/auth/me")
       .then((u) => setUser(u))
       .catch(() => {
-        localStorage.removeItem("clearline_token");
+        localStorage.removeItem("pacioli_token");
         setUser(null);
       })
       .finally(() => setLoading(false));
@@ -39,12 +39,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       method: "POST",
       body: JSON.stringify({ email, password }),
     });
-    localStorage.setItem("clearline_token", res.access_token);
+    localStorage.setItem("pacioli_token", res.access_token);
     setUser(res.user);
   };
 
   const logout = () => {
-    localStorage.removeItem("clearline_token");
+    localStorage.removeItem("pacioli_token");
     setUser(null);
   };
 

@@ -22,7 +22,7 @@ def log_audit_event(
         entity_type=entity_type,
         entity_id=str(entity_id),
         actor_id=getattr(actor, "id", None) if actor is not None else None,
-        actor_email=getattr(actor, "email", None) if actor is not None else "system@clearline.local",
+        actor_email=getattr(actor, "email", None) if actor is not None else "system@pacioli.local",
         actor_role=getattr(actor, "role", None) if actor is not None else "SYSTEM",
         summary=summary[:255],
         payload_json=json.dumps(payload, default=str) if payload is not None else None,

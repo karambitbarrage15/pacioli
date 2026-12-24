@@ -16,9 +16,9 @@ from app.services.recon_engine import run_reconciliation
 from app.services.risk_engine import compute_fund_risk_snapshot
 
 DEMO_USERS = [
-    ("analyst@clearline.local", "Ananya Rao", "Clearline123!", Role.ANALYST.value),
-    ("manager@clearline.local", "Vikram Menon", "Clearline123!", Role.MANAGER.value),
-    ("auditor@clearline.local", "Meera Nair", "Clearline123!", Role.AUDITOR.value),
+    ("analyst@pacioli.local", "Ananya Rao", "Pacioli123!", Role.ANALYST.value),
+    ("manager@pacioli.local", "Vikram Menon", "Pacioli123!", Role.MANAGER.value),
+    ("auditor@pacioli.local", "Meera Nair", "Pacioli123!", Role.AUDITOR.value),
 ]
 
 DEMO_FUNDS = [
@@ -111,7 +111,7 @@ def seed_database(load_demo_trades: bool = True, trades_per_fund: int = 800) -> 
 
         # 4. Demo trade feeds, recon run, and compliance evaluation (only if empty)
         if load_demo_trades:
-            analyst = db.scalar(select(User).where(User.email == "analyst@clearline.local"))
+            analyst = db.scalar(select(User).where(User.email == "analyst@pacioli.local"))
             for idx, fund in enumerate(funds):
                 existing_cnt = db.scalar(select(func.count(LedgerEntry.id)).where(LedgerEntry.fund_id == fund.id))
                 if existing_cnt and existing_cnt > 0:
@@ -143,7 +143,7 @@ def seed_database(load_demo_trades: bool = True, trades_per_fund: int = 800) -> 
                 risk = compute_fund_risk_snapshot(db, fund)
                 evaluate_compliance_rules(db, fund=fund, risk_snapshot=risk)
 
-        print("Clearline database seeded successfully.")
+        print("Pacioli database seeded successfully.")
     finally:
         db.close()
 

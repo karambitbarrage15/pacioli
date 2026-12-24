@@ -6,8 +6,8 @@ from tests.conftest import login_token
 
 
 def test_recon_queue_filters_reject_and_batch_endpoints(client, db_session):
-    analyst_h = {"Authorization": f"Bearer {login_token(client, 'analyst@clearline.local')}"}
-    manager_h = {"Authorization": f"Bearer {login_token(client, 'manager@clearline.local')}"}
+    analyst_h = {"Authorization": f"Bearer {login_token(client, 'analyst@pacioli.local')}"}
+    manager_h = {"Authorization": f"Bearer {login_token(client, 'manager@pacioli.local')}"}
 
     # Demo accounts
     demos = client.get("/api/v1/auth/demo-accounts")

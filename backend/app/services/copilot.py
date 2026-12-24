@@ -203,7 +203,7 @@ def answer_copilot_query(db: Session, *, fund: Fund, question: str) -> dict[str,
     if not tool_results:
         return {
             "answer": (
-                "I can only answer questions backed by Clearline's live reconciliation, risk, compliance, "
+                "I can only answer questions backed by Pacioli's live reconciliation, risk, compliance, "
                 "and IPS policy data. Try asking:\n"
                 "- *Why did the fund breach concentration limits?*\n"
                 "- *Summarize open price breaks > $5,000*\n"

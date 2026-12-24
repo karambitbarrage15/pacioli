@@ -23,7 +23,7 @@ def export_excel(
         raise HTTPException(status_code=404, detail=f"Fund '{fund_code}' not found")
     buf = build_excel_report(db, fund, actor=user)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
-    filename = f"clearline_{fund.code.lower()}_compliance_{stamp}.xlsx"
+    filename = f"pacioli_{fund.code.lower()}_compliance_{stamp}.xlsx"
     return StreamingResponse(
         buf,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -42,7 +42,7 @@ def export_pdf(
         raise HTTPException(status_code=404, detail=f"Fund '{fund_code}' not found")
     buf = build_pdf_report(db, fund, actor=user)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
-    filename = f"clearline_{fund.code.lower()}_executive_{stamp}.pdf"
+    filename = f"pacioli_{fund.code.lower()}_executive_{stamp}.pdf"
     return StreamingResponse(
         buf,
         media_type="application/pdf",

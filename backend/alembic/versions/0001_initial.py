@@ -1,4 +1,4 @@
-"""Initial Clearline schema with immutable double-entry ledger & audit tables.
+"""Initial Pacioli schema with immutable double-entry ledger & audit tables.
 
 Revision ID: 0001_initial
 Revises:

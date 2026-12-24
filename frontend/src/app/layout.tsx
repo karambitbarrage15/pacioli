@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Clearline — Portfolio Risk, Trade Reconciliation & Compliance",
+  title: "Pacioli — Portfolio Risk, Trade Reconciliation & Compliance",
   description:
     "Institutional asset-management operations platform: double-entry trade reconciliation, maker-checker controls, portfolio VaR, compliance rules, and audit reporting.",
 };

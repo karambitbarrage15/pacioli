@@ -16,8 +16,8 @@ interface DemoAccount {
 export default function LoginPage() {
   const { login, user } = useAuth();
   const router = useRouter();
-  const [email, setEmail] = useState("analyst@clearline.local");
-  const [password, setPassword] = useState("Clearline123!");
+  const [email, setEmail] = useState("analyst@pacioli.local");
+  const [password, setPassword] = useState("Pacioli123!");
   const [demos, setDemos] = useState<DemoAccount[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,7 +55,7 @@ export default function LoginPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight text-navy-950">
-              Clearline
+              Pacioli
             </h1>
             <p className="text-xs text-slate-500">
               Portfolio Risk, Trade Reconciliation &amp; Compliance

@@ -10,21 +10,21 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "Clearline"
+    app_name: str = "Pacioli"
     app_env: str = "development"
     demo_mode: bool = True
     log_level: str = "INFO"
 
-    database_url: str = "sqlite:///./clearline.db"
+    database_url: str = "sqlite:///./pacioli.db"
 
-    jwt_secret: str = "dev-clearline-secret-change-in-production-min-32-chars"
+    jwt_secret: str = "dev-pacioli-secret-change-in-production-min-32-chars"
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 480
 
     broker_backend: str = "inprocess"  # inprocess | celery | kafka
     redis_url: str = "redis://localhost:6379/0"
     kafka_bootstrap_servers: str = "localhost:9092"
-    kafka_trade_topic: str = "clearline.trades.ingest"
+    kafka_trade_topic: str = "pacioli.trades.ingest"
 
     recon_price_tolerance_bps: Decimal = Decimal("1.0")
     recon_abs_price_tolerance: Decimal = Decimal("0.01")

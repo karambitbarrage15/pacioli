@@ -20,8 +20,8 @@ def test_maker_checker_workflow_and_balanced_adjustment(client, db_session):
     assert len(breaks) >= 2
     brk1, brk2 = breaks[0], breaks[1]
 
-    analyst_h = {"Authorization": f"Bearer {login_token(client, 'analyst@clearline.local')}"}
-    manager_h = {"Authorization": f"Bearer {login_token(client, 'manager@clearline.local')}"}
+    analyst_h = {"Authorization": f"Bearer {login_token(client, 'analyst@pacioli.local')}"}
+    manager_h = {"Authorization": f"Bearer {login_token(client, 'manager@pacioli.local')}"}
 
     # 1. Analyst proposes adjustment on brk1
     prop = client.post(

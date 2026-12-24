@@ -5,7 +5,7 @@ from tests.conftest import login_token
 
 
 def test_e2e_flow_exports_and_copilot(client):
-    analyst_h = {"Authorization": f"Bearer {login_token(client, 'analyst@clearline.local')}"}
+    analyst_h = {"Authorization": f"Bearer {login_token(client, 'analyst@pacioli.local')}"}
 
     # 1. Health
     health = client.get("/api/v1/health")

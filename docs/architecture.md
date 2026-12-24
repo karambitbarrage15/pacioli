@@ -1,4 +1,4 @@
-# Clearline Architecture
+# Pacioli Architecture
 
 ```mermaid
 flowchart LR

@@ -1,24 +1,24 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: clearline-postgres
+    container_name: pacioli-postgres
     environment:
-      POSTGRES_USER: clearline
-      POSTGRES_PASSWORD: clearline
-      POSTGRES_DB: clearline
+      POSTGRES_USER: pacioli
+      POSTGRES_PASSWORD: pacioli
+      POSTGRES_DB: pacioli
     ports:
       - "5432:5432"
     volumes:
-      - clearline_pgdata:/var/lib/postgresql/data
+      - pacioli_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U clearline -d clearline"]
+      test: ["CMD-SHELL", "pg_isready -U pacioli -d pacioli"]
       interval: 5s
       timeout: 5s
       retries: 10
 
   redis:
     image: redis:7-alpine
-    container_name: clearline-redis
+    container_name: pacioli-redis
     ports:
       - "6379:6379"
     healthcheck:
@@ -29,7 +29,7 @@ services:
 
   kafka:
     image: apache/kafka:3.8.0
-    container_name: clearline-kafka
+    container_name: pacioli-kafka
     profiles: ["kafka"]
     ports:
       - "9092:9092"
@@ -55,9 +55,9 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: clearline-backend
+    container_name: pacioli-backend
     environment:
-      DATABASE_URL: postgresql+psycopg://clearline:clearline@postgres:5432/clearline
+      DATABASE_URL: postgresql+psycopg://pacioli:pacioli@postgres:5432/pacioli
       REDIS_URL: redis://redis:6379/0
       BROKER_BACKEND: ${BROKER_BACKEND:-celery}
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
@@ -85,9 +85,9 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: clearline-worker
+    container_name: pacioli-worker
     environment:
-      DATABASE_URL: postgresql+psycopg://clearline:clearline@postgres:5432/clearline
+      DATABASE_URL: postgresql+psycopg://pacioli:pacioli@postgres:5432/pacioli
       REDIS_URL: redis://redis:6379/0
       BROKER_BACKEND: celery
     depends_on:
@@ -105,7 +105,7 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
-    container_name: clearline-frontend
+    container_name: pacioli-frontend
     ports:
       - "3000:3000"
     environment:
@@ -115,4 +115,4 @@ services:
         condition: service_healthy
 
 volumes:
-  clearline_pgdata:
+  pacioli_pgdata:

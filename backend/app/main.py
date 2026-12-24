@@ -18,7 +18,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Clearline API",
+    title="Pacioli API",
     description="Portfolio Risk, Trade Reconciliation & Compliance Engine",
     version="0.1.0",
     lifespan=lifespan,
