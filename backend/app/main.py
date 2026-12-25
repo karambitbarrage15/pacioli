@@ -68,6 +68,16 @@ async def bootstrap_middleware(request: Request, call_next):
     return await call_next(request)
 
 
+@app.get("/", tags=["health"])
+def root():
+    return {
+        "service": settings.app_name,
+        "status": "ok",
+        "health": "/api/v1/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/api/v1/health", tags=["health"])
 def health_check():
     db_status = "ok"
