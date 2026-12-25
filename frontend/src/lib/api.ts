@@ -228,16 +228,18 @@ export async function downloadReport(
   URL.revokeObjectURL(url);
 }
 
-export function fmtUsd(v: number | string | null | undefined): string {
+export function fmtUsd(v: number | string | null | undefined, showCents = false): string {
   const num = Number(v ?? 0);
+  const digits = showCents || Math.abs(num) < 1000 ? 2 : 0;
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: Math.abs(num) >= 1000 ? 0 : 2,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
   }).format(num);
 }
 
-export function fmtPrice(v: number | string | null | undefined): string {
+export function fmtPrice(v: number | string | null | undefined, decimals = 4): string {
   if (v === null || v === undefined || v === "") return "—";
-  return `$${Number(v).toFixed(2)}`;
+  return `$${Number(v).toFixed(decimals)}`;
 }

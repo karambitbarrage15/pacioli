@@ -24,10 +24,18 @@ export default function RiskPage() {
 
   useEffect(() => {
     if (!user) return;
+    let cancelled = false;
     setErr("");
     apiFetch<RiskSnapshot>(`/risk/${fundCode}`)
-      .then(setData)
-      .catch((e) => setErr(e.message));
+      .then((res) => {
+        if (!cancelled) setData(res);
+      })
+      .catch((e) => {
+        if (!cancelled) setErr(e.message);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [user, fundCode]);
 
   const sectorData = data
@@ -166,9 +174,12 @@ export default function RiskPage() {
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="mb-3 text-sm font-semibold text-navy-900">
+              <h2 className="mb-1 text-sm font-semibold text-navy-900">
                 Sector Exposure (% of NAV)
               </h2>
+              <p className="mb-3 text-[10.5px] text-slate-500">
+                Bar scale: 0% – 50% · IPS cap: 30%
+              </p>
               <div className="space-y-2.5">
                 {sectorData.map((s) => (
                   <div key={s.sector}>

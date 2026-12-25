@@ -29,20 +29,42 @@ export default function HomePage() {
   const { user, loading, fundCode } = useAuth();
   const [data, setData] = useState<OverviewData | null>(null);
   const [err, setErr] = useState("");
+  const [hasToken, setHasToken] = useState(false);
+
+  useEffect(() => {
+    setHasToken(Boolean(localStorage.getItem("pacioli_token")));
+  }, []);
 
   useEffect(() => {
     if (!user) return;
+    let cancelled = false;
     setErr("");
     apiFetch<OverviewData>(`/overview?fund_code=${fundCode}`)
-      .then(setData)
-      .catch((e) => setErr(e.message));
+      .then((res) => {
+        if (!cancelled) setData(res);
+      })
+      .catch((e) => {
+        if (!cancelled) setErr(e.message);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [user, fundCode]);
 
-  // Show the Linear-style public landing page immediately for signed-out visitors
-  if (!user && !loading) {
-    return <LandingPage />;
+  // Avoid flashing dark landing page to already-authenticated users during /auth/me check
+  if (!user && loading && hasToken) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#F4F7FB]">
+        <div className="flex items-center gap-3 text-sm font-medium text-slate-600">
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-navy-900 border-t-transparent" />
+          Loading Pacioli workspace...
+        </div>
+      </div>
+    );
   }
-  if (!user && loading) {
+
+  // Show the Linear-style public landing page immediately for signed-out visitors
+  if (!user) {
     return <LandingPage />;
   }
 
@@ -262,7 +284,7 @@ export default function HomePage() {
                       <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-navy-800">
                         {ev.event_type}
                       </span>
-                      <span className="font-mono text-[10px] text-slate-400">
+                      <span className="font-mono text-[10px] text-slate-500">
                         {ev.created_at.slice(0, 19).replace("T", " ")} UTC
                       </span>
                     </div>
