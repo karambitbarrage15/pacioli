@@ -21,11 +21,12 @@ import {
   YAxis,
 } from "recharts";
 import { AppShell } from "@/components/AppShell";
+import { LandingPage } from "@/components/LandingPage";
 import { useAuth } from "@/lib/auth";
 import { apiFetch, fmtUsd, OverviewData } from "@/lib/api";
 
-export default function OverviewPage() {
-  const { user, fundCode } = useAuth();
+export default function HomePage() {
+  const { user, loading, fundCode } = useAuth();
   const [data, setData] = useState<OverviewData | null>(null);
   const [err, setErr] = useState("");
 
@@ -36,6 +37,14 @@ export default function OverviewPage() {
       .then(setData)
       .catch((e) => setErr(e.message));
   }, [user, fundCode]);
+
+  // Show the Linear-style public landing page immediately for signed-out visitors
+  if (!user && !loading) {
+    return <LandingPage />;
+  }
+  if (!user && loading) {
+    return <LandingPage />;
+  }
 
   const breakChartData = data
     ? Object.entries(data.break_breakdown).map(([type, count]) => ({
